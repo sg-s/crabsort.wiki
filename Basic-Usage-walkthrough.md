@@ -1,0 +1,36 @@
+
+## First steps
+
+
+
+### Prepare your data
+
+For each experiment you want to analyze as a whole, put all .abf/.smr files in one folder. Crabsort will produce an error if you have files with different numbers or names of channels. So, if you changed the protocol halfway through, put those files in another folder to analyze separately. If you’re not sure if all your ABF files are in the same format, run crabsort.convert2crabFormat in the directory. This will convert all ABF files into MATLAB-compatible .crab files (these are simply .mat files) and will also “harmonize” all files by making sure you have the same # of channels, etc. 
+
+### Launch crabsort
+
+In the MATLAB command window, type `crabsort` – this will open the program. 
+
+### Load data
+
+### Channel information
+
+## Manually sorting spikes
+
+### Ignoring artifacts in a file
+
+### Detecting spikes
+
+
+### Sorting spikes
+
+### Spike verification and cleanup
+
+## The Neural network
+
+### Training a new neural network
+
+### Switching to a new file
+
+### Making predictions 
+
