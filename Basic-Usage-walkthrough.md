@@ -12,8 +12,10 @@ For each experiment you want to analyze as a whole, put all .abf/.smr files in o
 In the MATLAB command window, type `crabsort` – this will open the program. 
 
 ### Load data
+Click on "select data file" and load the first .abf file you want to work on. I usually start with some file in the middle of a baseline recording. Crabsort will now check that all the .abf/.smr files in your folder are compatible. 
 
 ### Channel information
+
 
 ## Manually sorting spikes
 
