@@ -1,6 +1,14 @@
 
 ## First steps
 
+
+@MaraRue: to upload images:
+
+1. Go here: https://github.com/sg-s/crabsort/issues/1
+2. Drag image onto text field
+3. copy the link
+4. paste it here in format (see below)
+
 ![](https://user-images.githubusercontent.com/6005346/36075988-5bd2f6fe-0f24-11e8-9703-76b5c46ff341.gif)
 
 
