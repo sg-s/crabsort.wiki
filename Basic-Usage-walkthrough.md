@@ -118,23 +118,28 @@ You should watch for a few files at least to make sure this is working properly.
 * Your spikes will be stored in a centralized folder. To see where this folder is, use getpref('crabsort','store_spikes_here'). To change this location, use setpref('crabsort','store_spikes_here',NEW_LOCATION) 
 * The crabsort object is a structure that can be loaded in MATLAB using the command
 
-    load( ‘filename….crabsort.’,’-mat’); 
+```
+load( ‘filename….crabsort.’,’-mat’); 
+```
 
 It has a bunch of data within it, and each nerve you sorted spikes on should have its own array of spikes stored. For the spike arrays, each data point is the index number of the spike peak. Multiply by the rate of data acquisition (dt) to get spike times in seconds. E.g, to find the spike times you would do something like this
 
-    LP_sptimes = crabsort_obj.spikes.lvn.LP * crabsort_obj.dt;
+```
+LP_sptimes = crabsort_obj.spikes.lvn.LP * crabsort_obj.dt;
+```
 
 ### Data Analysis
 To get all data in an experiment, extracting spikes for LP and PD:
 
+```
 data = crabsort.consolidate('neurons',{'LP','PD'});
- 
+```
 
 This syntax will return a vector of structures, each element corresponding to one data file.
 
 You’ll see something like this:
 
-
+```
 data = 
 
   1×54 struct array with fields:
@@ -146,14 +151,16 @@ data =
     experiment_idx
     mask
     filename
+```
 
 If you want all data combined and stacked together, use:
 
+```
 data = crabsort.consolidate('neurons',{'LP','PD'},’stack’,true);
-
+```
 Then you will get this:
 
-
+```
 data = 
 
   1×7 struct array with fields:
@@ -165,6 +172,7 @@ data =
     experiment_idx
     mask
     filename
+```
 
 Why are you still getting a vector of structures instead of one structure? That’s because in this example, some data files are missing, and crabsort can’t know how much time passed in those missing data files. So it breaks it. If all your data is intact, then you will get one data structure. 
 
