@@ -34,9 +34,24 @@ Once you label the channel, and sort spikes for that channel, this is permanent 
 ### Ignoring artifacts in a file
 
 ### Detecting spikes
+Choose whether you want to find +ve or -ve spikes on this channel, depending on the recording quality/relative amplitudes. Click the button to toggle between them. 
 
+Click “Find spikes…” – a new dialogue box will pop up with spike detection options. Play around with these (particularly the spike prominence slider), until you’ve selected all the spikes you need. It will be best to err on the side of selecting more spikes than too few. “Putative spikes” are marked with magenta circles.
+
+![](https://user-images.githubusercontent.com/25936954/81575100-a1e74880-9374-11ea-9a25-8b022f63453e.png) 
 
 ### Sorting spikes
+Close the Spike detection parameters window. The magenta circles should now turn to green circles. Now click on the dropdown menu in the dimensionality reduction box:  There are some choices for how to cluster your spikes
+
+![](https://user-images.githubusercontent.com/25936954/81575552-2a65e900-9375-11ea-85f2-5bbde894f96e.png)
+
+*AmplitudeShapePCA – PCA, but it prioritizes the amplitude of spikes as one of the principle components. Use this one if you want PCA and your spikes are of distinctly different heights. 
+*PCA – usually the best choice for extracellular data. Quickest clustering method. (for this example, I used PCA)
+*Pass – use only for channels in which you are SURE all spikes are real, and only one unit on the channel (e.g. a really clean pdn or intracellular data). Use this if you plan to assign all putative spikes to a single neuron
+*SpikePeakValue – sorts based on spike amplitude alone
+*tSNE – alternate clustering method that maximizes distance between clusters. Can be more accurate than PCA, takes more computational power and more time to run.  
+*uMAP – the most poweful dimensionality reduction algo out there. You will need an external toolbox (https://github.com/sg-s/umap-matlab-wrapper) for this to work
+
 
 ### Spike verification and cleanup
 
