@@ -70,12 +70,37 @@ Close the clustering window.
 
 
 ### Spike verification and cleanup
+Now check that all the spikes in this file are correctly sorted. You can use the manual override options on the far right. 
+
+![](https://user-images.githubusercontent.com/6005346/36075988-5bd2f6fe-0f24-11e8-9703-76b5c46ff341.gif)
+
+Select which cell you want to add and click on that peak to add a spike as that cell. Alternatively, right click (it’s easiest to use a mouse, but if you don’t have one you can ctrl+click) to remove a spike classification. For example, if an “LP” was marked as a “PD” by mistake, I would right click that peak to remove the circle LP marker, then select the “PD” from the dropdown menu in the manual override box. I’d click the peak and it would then get a  marker as a PD. Continue until you’ve correctly labeled all spikes in the file. **This is often the most time-consuming part. If you find you have a ton of mis-classified spikes, go back and re-cluster, maybe try a different clustering technique.**
+
+Shortcuts:
+* Shift + up arrow goes to the statistically weirdest spike. Useful to find outliers 
+* Shift + down arrow goes to the next statistically weird spike. Useful to find outliers
 
 ## The Neural network
 
 ### Training a new neural network
+* Once you are happy with your spikes. **press “g” on the keyboard** to generate a neural network from your spike data. (If this doesn’t work, check you don’t have any zoom keys or other plotting tools highlighted. Then click on the trace and try again.)
+   * You’ll know it’s working because the “No data” that used to be under the channel name on the far left will now say “Training”. The number below indicates the training accuracy 
+   * Wait until the neural net either says “idle”, or it starts to waver around some percentage without going up or down much. Ideally, you want it to be 100% and IDLE. It will stop training when accuracy is above 98%. This threshold can be changed in your pref.m file. 
+
+In order to properly train all channels in a file, your work order should be as follows:
+1. Sort spikes manually on channel A
+2. Train on channel A
+3. Sort spikes manually on channel B
+4. Train on channel B
+
+Continue until you have generated a neural net for all the channels you want to analyze. 
 
 ### Switching to a new file
+* Now click to the next file in the data set. (right arrow next to the select data file dropdown menu). You can also go to the next file by pressing the right arrow on your keyboard. Click on the trace you want to analyze and **press “p” on the keyboard**, which will predict the spikes based on your neural net. 
+* Check how good the neural net did. There will be black triangles over spikes the neural net is not sure about. Pressing spacebar jumps to the next uncertain spike. However, it is good to check all the spikes at least on the first file you try. Right click on the triangles to remove them. Repeat the “Verification” step, re-categorizing anything that has been mislabeled. You’ll notice that on the left of the file, the neural net is watching everything you do, and re-training based on your manual inputs. 
+
+* Repeat with a few other files in the data set, loading the file and pressing “p” to predict the spikes. Typically, I next try a file from the end of the experiment (usually wash data) and one or two in the middle of any perturbation I performed, to make sure the network does OK with all the files. 
+     * You’re never going to be 100% perfect or get rid of all possible uncertainty. Do as much as you can, until the large majority of spikes are properly labeled.  
 
 ### Making predictions 
 
