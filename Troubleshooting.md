@@ -7,7 +7,7 @@ Don’t resize the window when you first open crabsort, otherwise this dropdown 
 Under the “Tools” menu, click “Auto Y Zoom” 
 
 
-# Ooops, I accidentally labeled my spikes wrong/messed something up with automate! How do I go back?   
+## Ooops, I accidentally labeled my spikes wrong/messed something up with automate! How do I go back?   
 
 Under the “Tools” menu, click “Reset Current Channel,” this will delete any spike information you did on this channel for this file, but won’t delete any automate data, or spike data on other files. 
 
