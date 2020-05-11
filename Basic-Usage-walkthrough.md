@@ -1,6 +1,7 @@
 
 ## First steps
 
+![](https://user-images.githubusercontent.com/6005346/36075988-5bd2f6fe-0f24-11e8-9703-76b5c46ff341.gif)
 
 
 ### Prepare your data
