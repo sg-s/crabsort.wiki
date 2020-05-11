@@ -45,12 +45,28 @@ Close the Spike detection parameters window. The magenta circles should now turn
 
 ![](https://user-images.githubusercontent.com/25936954/81575552-2a65e900-9375-11ea-85f2-5bbde894f96e.png)
 
-*AmplitudeShapePCA – PCA, but it prioritizes the amplitude of spikes as one of the principle components. Use this one if you want PCA and your spikes are of distinctly different heights. 
-*PCA – usually the best choice for extracellular data. Quickest clustering method. (for this example, I used PCA)
-*Pass – use only for channels in which you are SURE all spikes are real, and only one unit on the channel (e.g. a really clean pdn or intracellular data). Use this if you plan to assign all putative spikes to a single neuron
-*SpikePeakValue – sorts based on spike amplitude alone
-*tSNE – alternate clustering method that maximizes distance between clusters. Can be more accurate than PCA, takes more computational power and more time to run.  
-*uMAP – the most poweful dimensionality reduction algo out there. You will need an external toolbox (https://github.com/sg-s/umap-matlab-wrapper) for this to work
+* AmplitudeShapePCA – PCA, but it prioritizes the amplitude of spikes as one of the principle components. Use this one if you want PCA and your spikes are of distinctly different heights. 
+* PCA – usually the best choice for extracellular data. Quickest clustering method. (for this example, I used PCA)
+* Pass – use only for channels in which you are SURE all spikes are real, and only one unit on the channel (e.g. a really clean pdn or intracellular data). Use this if you plan to assign all putative spikes to a single neuron
+* SpikePeakValue – sorts based on spike amplitude alone
+* tSNE – alternate clustering method that maximizes distance between clusters. Can be more accurate than PCA, takes more computational power and more time to run.  
+* uMAP – the most poweful dimensionality reduction algo out there. You will need an external toolbox (https://github.com/sg-s/umap-matlab-wrapper) for this to work
+
+Now, In the Cluster & Sort box, select “Manual Cluster” from the dropdown menu.  (If you used the “Pass” clustering method, you should click “AllToNeuron” and you’re done with spike sorting)
+
+A new dialogue box will appear with a scatterplot of all the spikes, clustered in some way. Each dot is one spike. You can click on any dot, and a thin red line in the trace plot will indicate which spike that dot corresponds to. (You can change the size of this “context window” in the pref file if it is too zoomed in/out for you, I prefer 0.5s). If you click on the dropdown menu, you can assign this spike to any of the neurons on the nerve, or as noise. (in the spike I have highlighted here, it’s noise because it is just a reverberation near the LP spike). 
+
+![](https://user-images.githubusercontent.com/25936954/81576338-22f30f80-9376-11ea-9ed1-53335c289730.png)
+
+Click around a bunch in any given cluster. If all the spikes in one cluster seem to be consistent, then you can label them all as a group by clicking on the neuron name (or 'Noise') in the dropdown menu. The whole background of the box will then become colored. This lets you know you can now draw a circle around the spikes you want to attribute to a category. 
+
+![](https://user-images.githubusercontent.com/25936954/81576776-a90f5600-9376-11ea-866e-c7b7b54123c8.png)
+
+The dots will now all turn a color, indicating that they are categorized. Continue for all the clusters you want to ID. Any dots you don’t categorize will be automatically set as noise (so you don’t need to do 100%). 
+
+![](https://user-images.githubusercontent.com/25936954/81577045-fd1a3a80-9376-11ea-9506-186408baa930.png)
+
+Close the clustering window. 
 
 
 ### Spike verification and cleanup
