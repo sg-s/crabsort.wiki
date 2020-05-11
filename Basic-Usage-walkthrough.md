@@ -45,12 +45,12 @@ Close the Spike detection parameters window. The magenta circles should now turn
 
 ![](https://user-images.githubusercontent.com/25936954/81575552-2a65e900-9375-11ea-85f2-5bbde894f96e.png)
 
-* AmplitudeShapePCA – PCA, but it prioritizes the amplitude of spikes as one of the principle components. Use this one if you want PCA and your spikes are of distinctly different heights. 
-* PCA – usually the best choice for extracellular data. Quickest clustering method. (for this example, I used PCA)
-* Pass – use only for channels in which you are SURE all spikes are real, and only one unit on the channel (e.g. a really clean pdn or intracellular data). Use this if you plan to assign all putative spikes to a single neuron
-* SpikePeakValue – sorts based on spike amplitude alone
-* tSNE – alternate clustering method that maximizes distance between clusters. Can be more accurate than PCA, takes more computational power and more time to run.  
-* uMAP – the most poweful dimensionality reduction algo out there. You will need an external toolbox (https://github.com/sg-s/umap-matlab-wrapper) for this to work
+* [AmplitudeShapePCA](https://github.com/sg-s/crabsort/blob/master/%2BcsRedDim/AmplitudeShapePCA.m) – PCA, but it prioritizes the amplitude of spikes as one of the principle components. Use this one if you want PCA and your spikes are of distinctly different heights. 
+* [PCA](https://github.com/sg-s/crabsort/blob/master/%2BcsRedDim/PCA.m) – usually the best choice for extracellular data. Quickest clustering method. (for this example, I used PCA)
+* [Pass](https://github.com/sg-s/crabsort/blob/master/%2BcsRedDim/Pass.m) – use only for channels in which you are SURE all spikes are real, and only one unit on the channel (e.g. a really clean pdn or intracellular data). Use this if you plan to assign all putative spikes to a single neuron
+* [SpikePeakValue](https://github.com/sg-s/crabsort/blob/master/%2BcsRedDim/SpikePeakValue.m) – sorts based on spike amplitude alone
+* [tSNE](https://github.com/sg-s/crabsort/blob/master/%2BcsRedDim/tSNE.m) – alternate clustering method that maximizes distance between clusters. Can be more accurate than PCA, takes more computational power and more time to run.  
+* uMAP – the most powerful dimensionality reduction algo out there. You will need an external toolbox (https://github.com/sg-s/umap-matlab-wrapper) for this to work
 
 Now, In the Cluster & Sort box, select “Manual Cluster” from the dropdown menu.  (If you used the “Pass” clustering method, you should click “AllToNeuron” and you’re done with spike sorting)
 
