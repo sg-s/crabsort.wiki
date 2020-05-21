@@ -10,7 +10,7 @@ self.pruneSpikes('pdn/PD',2e-2)
 
 # How to automate `pruneSpikes`
 
-Spike pruning can be automated used `PostPredictAction`s
+Spike pruning can be automated using `PostPredictAction`s
 
 For example, to eliminate `PD` spikes from `lvn`, use:
 
