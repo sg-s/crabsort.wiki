@@ -1,3 +1,11 @@
+# Data Challenges
+
+## In my data, the time step changes from file to file, and this causes the neural network to fail. How do I sort spikes?
+
+Use the global network. The global neural net works for any time step in your data
+
+# Known bugs in UI
+
 ## Channel name dropdown menu won’t appear to label the channel.  
 
 Don’t resize the window when you first open crabsort, otherwise this dropdown menu can disappear on smaller screen sizes! It’s usually best to label all the channels right away before you do anything else. 
