@@ -11,7 +11,8 @@
 2. How to locate spike times to manipulate them in MATLAB
 
 ## Video Breakdown
-[https://drive.google.com/file/d/1-2f5-9Xd_bVyeGKz_WouGgyHV2oaxDdG/view?usp=sharing](Crabsort Tutorial Video)
+
+[Crabsort Tutorial Video](https://drive.google.com/file/d/1-2f5-9Xd_bVyeGKz_WouGgyHV2oaxDdG/view?usp=sharing)
 
 **Note: Times are all in the format hh:mm:ss**
 #### Part 2: Crabsort Tutorial 
